@@ -30,7 +30,7 @@
             <span class="material-icon search-icon">search</span>
           </div>
         </div>
-        <div class="badge-counter mt-3 mt-lg-0">
+        <div class="badge-counter mt-lg-0">
           <span class="material-icon">groups</span>
           <span>{{ totalResponses }} responses</span>
         </div>
@@ -109,7 +109,7 @@
 
       <div class="table-footer d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
         <div class="d-flex align-items-center gap-2">
-          <label class="form-label mb-0">Rows per page</label>
+          <label class="form-label">Rows per page</label>
           <select class="form-select" v-model.number="pageSize">
             <option v-for="option in pageSizeOptions" :key="option" :value="option">{{ option }}</option>
           </select>
@@ -250,6 +250,22 @@ function setBanner(type: 'success' | 'error', message: string) {
   }, 4000);
 }
 
+import { useRoute, useRouter } from 'vue-router';
+const route = useRoute();
+const router = useRouter();
+
+watch(
+  () => route.query.submitted,
+  value => {
+    if (value === 'true') {
+      setBanner('success', 'Survey submitted successfully!');
+      router.replace({ query: { ...route.query, submitted: undefined } });
+    }
+  },
+  { immediate: true }
+);
+
+
 async function loadSurveys() {
   isLoading.value = true;
   try {
@@ -347,84 +363,126 @@ onMounted(() => {
 });
 </script>
 
-<style scoped lang="scss">
-.table-card {
-  padding: 2rem;
-  position: relative;
-}
-
-.table-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.header-actions .btn-icon {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-}
-
-.search-field {
-  position: relative;
-
-  .search-icon {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #9aa0a6;
+ <style scoped lang="scss">
+  .table-card {
+    padding: 2.25rem;          
+    position: relative;
+    border-radius: 16px;       
   }
-}
 
-.table-wrapper {
-  position: relative;
-  overflow-x: auto;
-}
 
-.loading-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.7);
-  z-index: 10;
-}
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 2rem;        
+  }
 
-.cell-primary {
-  font-weight: 600;
-}
-
-.cell-secondary {
-  font-size: 0.85rem;
-  color: #5f6368;
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.action-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  .btn-sm {
+  .header-actions .btn-icon {
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
+    justify-content: center;
+    border-radius: 12px;
   }
-}
 
-.table-footer {
-  margin-top: 1rem;
-}
+
+  .table-toolbar {
+    margin-bottom: 1.75rem;   
+    gap: 1.25rem;
+  }
+
+  .search-field {
+    position: relative;
+
+    label {
+      margin-bottom: 0.4rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9aa0a6;
+    }
+  }
+
+
+  .table-wrapper {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  table.table {
+    margin-bottom: 1.5rem;      
+  }
+
+
+  table.table td,
+  table.table th {
+    padding: 0.95rem 1rem;     
+  }
+
+
+  .cell-primary {
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  .cell-secondary {
+    font-size: 0.85rem;
+    color: #5f6368;
+  }
+
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .chip {
+    margin: 0.15rem 0.25rem 0.15rem 0;
+  }
+
+
+  .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.6rem;  
+    }
+  }
+
+
+  .table-footer {
+    margin-top: 1.75rem;       
+    padding-top: 0.75rem;
+    border-top: 1px solid #e5e7eb;
+  }
+  .badge-counter {
+    display: inline-flex;      
+    align-items: center;
+    gap: 0.35rem;            
+    white-space: nowrap;     
+    margin-top: 30px !important; 
+    line-height: 1;
+    border-radius: 0;           
+    padding: 10px;              
+  }
+
+
+  .badge-counter .material-icon {
+    font-size: 1.2rem;
+  }
+
 </style>
+

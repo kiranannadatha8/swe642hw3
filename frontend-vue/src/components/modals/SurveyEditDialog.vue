@@ -243,25 +243,66 @@ watch(
 </script>
 
 <style scoped lang="scss">
-.edit-dialog {
-  padding: 2.25rem;
+  .edit-dialog {
+    padding: 2.25rem;
 
-  h2 {
-    margin-top: 0;
-    margin-bottom: 1.5rem;
+    h2 {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
   }
-}
 
-.form-check {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+  .form-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .edit-form .row {
+    margin-bottom: 1rem;
+  }
+
+
+  .edit-form .form-label {
+    margin-bottom: 0.35rem;
+  }
+
+
+  .edit-form .form-control,
+  .edit-form .form-select,
+  .edit-form textarea {
+    margin-bottom: 0.25rem;
+  }
+
+
+  .error-text {
+    margin-top: 0.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .checkbox-group,
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+
+  .edit-form textarea + small {
+    margin-top: 0.3rem;
+    display: inline-block;
+  }
+
+
+  .dialog-actions {
+    margin-top: 2rem !important;
+  }
 </style>
